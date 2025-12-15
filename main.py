@@ -178,7 +178,7 @@ def get(path: str):
 
 def pprint(paths: List[row]):
     for path in paths:
-        s = f"{datetime.datetime.fromtimestamp(path.mtime / 1_000)}  {path.sum[:8]} {os.path.relpath(path.label)}"
+        s = f"{datetime.datetime.fromtimestamp(path.mtime / 1_000)}  {path.sum[:8]} {path.label}"
         if path.tags:
             s += f" ({path.tags})"
         print(s)

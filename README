@@ -12,4 +12,9 @@ borg list
 
 ```
 
+
+Issues
+---------------------------
+* sharing across devices will cause the paths to be messed up. Should seperate filepath, with filename
+
 made with <3 by @aryanrsuri
