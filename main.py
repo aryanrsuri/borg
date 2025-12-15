@@ -58,6 +58,22 @@ def now():
     return time.time_ns() // 1_000_000
 
 
+def resolve(id: str):
+    if os.path.isfile(id):
+        return id
+    if len(id) < 8:
+        exit("prefix requires 8 or more characters to resolve.")
+    with conn() as c:
+        row = c.execute(
+            "SELECT label FROM obj WHERE SUBSTRING(sum, 1, ?) = ? LIMIT 1;",
+            (
+                len(id),
+                id,
+            ),
+        ).fetchone()
+    return row[0]
+
+
 def conn():
     c = sqlite3.connect(DB)
     c.row_factory = sqlite3.Row
@@ -143,6 +159,18 @@ def tag(path: str, pair: List[str]):
     return get(path)
 
 
+def untag(path: str, key: str):
+    add(path)
+    p = os.path.abspath(path)
+    s = hash(p)
+    with conn() as c:
+        c.execute(
+            "DELETE FROM tags WHERE sum = ? AND key = ?;",
+            (s, key),
+        )
+    return get(path)
+
+
 def list():
     with conn() as c:
         return [
@@ -183,11 +211,11 @@ def get(path: str):
         )
 
 
-def pprint(paths: List[row]):
+def render(paths: List[row], prefix: int = 8):
     for path in paths:
-        s = f"{datetime.datetime.fromtimestamp(path.mtime / 1_000)}  {path.sum[:8]} {path.label}"
+        s = f"{datetime.datetime.fromtimestamp(path.mtime / 1_000).date()}{'\n' if prefix > 8 else ' '}{path.sum[:prefix]}{'\n' if prefix > 8 else ' '}{path.label.split('/')[-1]}"
         if path.tags:
-            s += f" ({path.tags})"
+            s += f"\n{path.tags}"
         print(s)
 
 
@@ -197,6 +225,7 @@ def help():
         "borg add <object>\n"
         "borg get <object>\n"
         "borg tag <object> <key> <value?>\n"
+        "borg untag <object> <key> \n"
         "borg note <object>\n"
         "borg list"
     )
@@ -204,21 +233,32 @@ def help():
 
 def main():
     cmd = sys.argv[1:2]
-    cmds = {"list", "get", "add", "note", "tag"}
+    cmds = {"list", "get", "add", "note", "tag", "untag"}
     if not cmd or cmd[0] not in cmds:
         help()
     if cmd[0] == "list":
-        return pprint(list())
-    if not os.path.exists(sys.argv[2]):
+        return render(list())
+    path = resolve(sys.argv[2])
+    if not os.path.exists(path):
         exit("object must be a file")
     if cmd[0] == "get" and len(sys.argv) >= 3:
-        return pprint([get(sys.argv[2])])
+        return render(
+            [
+                get(
+                    path,
+                )
+            ],
+            64,
+        )
     if cmd[0] == "add" and len(sys.argv) >= 3:
-        return pprint([add(sys.argv[2])])
+        return render([add(path)])
     if cmd[0] == "note" and len(sys.argv) >= 3:
-        return note(sys.argv[2])
+        return note(path)
     if cmd[0] == "tag" and len(sys.argv) >= 4:
-        return pprint([tag(sys.argv[2], sys.argv[3:])])
+        return render([tag(path, sys.argv[3:])])
+    if cmd[0] == "untag" and len(sys.argv) >= 3:
+        return render([untag(path, sys.argv[3])])
+
     help()
 
 
