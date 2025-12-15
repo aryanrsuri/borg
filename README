@@ -1,0 +1,12 @@
+borg is a paper manager
+--------------------------
+
+```
+borg manages papers
+
+borg add <paper> 
+borg get <paper>
+borg tag <paper> <key> <value?>
+borg list
+
+```
