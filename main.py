@@ -68,6 +68,13 @@ def conn():
 def add(path: str, tagged: bool = False):
     p = os.path.abspath(path)
     s = hash(p)
+    """
+    1. hash content
+    2. store file-name
+    3. use PK either on file-name or INT since hashing the file is slow every time
+    with open(p, 'rb') as f:
+        h1 = hashlib.sha256(f.read()).digest()
+    """
     with conn() as c:
         c.execute(
             "INSERT INTO obj(sum,label,mtime) VALUES(?,?,?) ON CONFLICT DO UPDATE SET mtime = excluded.mtime",
