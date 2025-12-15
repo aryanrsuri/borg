@@ -2,12 +2,13 @@ borg
 --------------------------
 
 ```
-borg manages objects
+borg tracks objects
 
-borg add <object> 
-borg get <object>
-borg tag <object> <key> <value?>
-borg note <object>
+borg add   <object> 
+borg get   <object>
+borg tag   <object> <key> <value?>
+borg untag <object> <key>
+borg note  <object>
 borg list
 
 ```
@@ -15,6 +16,8 @@ borg list
 
 Issues
 ---------------------------
-* sharing across devices will cause the paths to be messed up. Should seperate filepath, with filename.
+* sharing across devices will cause the paths to be messed up. Should seperate filepath, with filename. Or fully ignore paths.
 * hash based on file content (+ name) not path.
+
+
 made with <3 by @aryanrsuri
