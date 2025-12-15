@@ -18,6 +18,6 @@ Issues
 ---------------------------
 * sharing across devices will cause the paths to be messed up. Should seperate filepath, with filename. Or fully ignore paths.
 * hash based on file content (+ name) not path.
-
+* should likely move note from a unit blob to cas-with-commit pattern.
 
 made with <3 by @aryanrsuri
