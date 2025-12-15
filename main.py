@@ -9,7 +9,7 @@ import time
 from dataclasses import dataclass
 from typing import List
 
-DB = os.getenv("BORG_DB", "/home/master/papers/papers.sqlite3")
+DB = os.getenv("BORG_DB")
 SCHEMA = """CREATE TABLE IF NOT EXISTS obj(
 sum VARCHAR(255) PRIMARY KEY,
 label TEXT NOT NULL,
