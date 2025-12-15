@@ -1,12 +1,15 @@
-borg is a paper manager
+borg
 --------------------------
 
 ```
-borg manages papers
+borg manages objects
 
-borg add <paper> 
-borg get <paper>
-borg tag <paper> <key> <value?>
+borg add <object> 
+borg get <object>
+borg tag <object> <key> <value?>
+borg note <object>
 borg list
 
 ```
+
+made with <3 by @aryanrsuri
