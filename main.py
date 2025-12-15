@@ -184,21 +184,25 @@ def pprint(paths: List[row]):
         print(s)
 
 
+def help():
+    exit(
+        "borg manages objects\n"
+        "borg add <object>\n"
+        "borg get <object>\n"
+        "borg tag <object> <key> <value?>\n"
+        "borg note <object>\n"
+        "borg list"
+    )
+
+
 def main():
     cmd = sys.argv[1:2]
     cmds = {"list", "get", "add", "note", "tag"}
     if not cmd or cmd[0] not in cmds:
-        return print(
-            "borg manages objects\n"
-            "borg add <object>\n"
-            "borg get <object>\n"
-            "borg tag <object> <key> <value?>\n"
-            "borg note <object>\n"
-            "borg list\n"
-        )
+        help()
     if cmd[0] == "list":
         return pprint(list())
-    if not os.path.isfile(sys.argv[2]):
+    if not os.path.exists(sys.argv[2]):
         exit("object must be a file")
     if cmd[0] == "get" and len(sys.argv) >= 3:
         return pprint([get(sys.argv[2])])
@@ -208,6 +212,7 @@ def main():
         return note(sys.argv[2])
     if cmd[0] == "tag" and len(sys.argv) >= 4:
         return pprint([tag(sys.argv[2], sys.argv[3:])])
+    help()
 
 
 if __name__ == "__main__":
